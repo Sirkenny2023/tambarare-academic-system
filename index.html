@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tambarare Academic System (TAS) — Tambarare Secondary School</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- PWA Manifest & Icon Links -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <link rel="apple-touch-icon" href="logo.png" />
+</head>
+<body>
+  <!-- LOGIN / REGISTER / FORGOT PASSWORD OVERLAY -->
+  <div id="authGate" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-header">
+        <img id="authLogo" src="logo.png" alt="School Logo" class="auth-logo" />
+        <div>
+          <h2>TAMBARARE SECONDARY SCHOOL</h2>
+          <p>Staff &amp; Administration Portal — Login / Register</p>
+        </div>
+      </div>
+      <div id="authModeTabs" class="auth-tabs">
+        <button type="button" id="tabBtnLogin" class="auth-tab active">Login</button>
+        <button type="button" id="tabBtnRegister" class="auth-tab">Register</button>
+      </div>
+      <!-- LOGIN FORM -->
+      <form id="loginForm" class="auth-form" autocomplete="off">
+        <div class="auth-field">
+          <label for="loginIdentifier">Full Name or Username (e.g. JOHN MUSA)</label>
+          <input id="loginIdentifier" type="text" autocomplete="off" placeholder="Enter your registered full name..." required />
+        </div>
+        <div class="auth-field">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input id="loginPassword" type="password" autocomplete="new-password" placeholder="Enter your password..." required />
+            <button type="button" class="btn-eye" data-target="loginPassword" onclick="togglePasswordVisibility('loginPassword', this)">Show</button>
+          </div>
+        </div>
+        <div class="auth-actions-row">
+          <button type="submit" class="btn-primary auth-submit">Login</button>
+          <button type="button" id="btnForgotPassword" class="auth-link-btn">Forgot Password?</button>
+        </div>
+        <!-- PWA INSTALL BUTTON & iOS HINT -->
+        <div id="pwaInstallBox" style="margin-top: 12px; text-align: center;">
+          <button id="btnInstallApp" type="button" style="display: none; padding: 10px 18px; background: #1e3a8a; color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">
+            Install App Kwenye Kifaa
+          </button>
+          <p id="iosInstallHint" style="display: none; font-size: 13px; color: #475569; margin-top: 8px;">
+            Kwa iPhone/iPad: Bonyeza alama ya <strong>Share</strong> kisha chagua <strong>Add to Home Screen</strong>.
+          </p>
+        </div>
+      </form>
+      <!-- REGISTER FORM -->
+      <form id="registerForm" class="auth-form hidden" autocomplete="off">
+        <div class="auth-row-3">
+          <div class="auth-field">
+            <label for="regFirstName">First Name</label>
+            <input id="regFirstName" type="text" autocomplete="off" placeholder="First Name" required />
+          </div>
+          <div class="auth-field">
+            <label for="regMiddleName">Middle Name</label>
+            <input id="regMiddleName" type="text" autocomplete="off" placeholder="Middle Name" />
+          </div>
+          <div class="auth-field">
+            <label for="regSurName">Surname</label>
+            <input id="regSurName" type="text" autocomplete="off" placeholder="Surname" required />
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="regRoleSelect">Role</label>
+          <select id="regRoleSelect">
+            <option value="academic">Academic Master</option>
+            <option value="headmaster">Head of School</option>
+            <option value="class_teacher">Class Teacher</option>
+            <option value="subject_teacher">Subject Teacher</option>
+            <option value="accountant">Accountant</option>
+          </select>
+        </div>
+        <div id="regClassWrap" class="auth-field hidden">
+          <label for="regClassSelect">Select Class (Required for Class Teacher)</label>
+          <select id="regClassSelect">
+            <option value="">-- Select Class --</option>
+            <option value="I">Form I</option>
+            <option value="II">Form II</option>
+            <option value="III">Form III</option>
+            <option value="IV">Form IV</option>
+          </select>
+        </div>
+        <div id="regPasswordWrap" class="auth-field">
+          <label for="regPassword">Password</label>
+          <div class="password-wrap">
+            <input id="regPassword" type="password" autocomplete="new-password" placeholder="Create your password..." required />
+            <button type="button" class="btn-eye" data-target="regPassword" onclick="togglePasswordVisibility('regPassword', this)">Show</button>
+          </div>
+        </div>
+        <div class="auth-actions-row">
+          <button type="submit" class="btn-primary auth-submit">Save</button>
+        </div>
+      </form>
+      <!-- FORGOT PASSWORD FORM -->
+      <form id="forgotForm" class="auth-form hidden" autocomplete="off">
+        <div class="auth-field">
+          <label for="forgotIdentifier">Full Name (First Middle Surname)</label>
+          <input id="forgotIdentifier" type="text" autocomplete="off" placeholder="Enter your full name..." required />
+        </div>
+        <div class="auth-field">
+          <label for="forgotRoleSelect">Role</label>
+          <select id="forgotRoleSelect">
+            <option value="academic">Academic Master</option>
+            <option value="headmaster">Head of School</option>
+            <option value="class_teacher">Class Teacher</option>
+            <option value="subject_teacher">Subject Teacher</option>
+            <option value="accountant">Accountant</option>
+          </select>
+        </div>
+        <div class="auth-field">
+          <label for="newResetPassword">New Password</label>
+          <div class="password-wrap">
+            <input id="newResetPassword" type="password" autocomplete="new-password" placeholder="Enter new password..." required />
+            <button type="button" class="btn-eye" data-target="newResetPassword" onclick="togglePasswordVisibility('newResetPassword', this)">Show</button>
+          </div>
+        </div>
+        <div class="auth-actions-row">
+          <button type="submit" class="btn-primary auth-submit">Save</button>
+          <button type="button" id="btnBackToLogin" class="btn-sm btn-copy">Back to Login</button>
+        </div>
+      </form>
+      <div id="authMessage" class="auth-msg hidden"></div>
+    </div>
+  </div>
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="appShell" class="hidden">
+    <header class="topbar no-print">
+      <div class="brand">
+        <img id="navLogo" src="logo.png" alt="Logo" class="nav-logo" />
+        <div>
+          <h1>TAMBARARE SECONDARY SCHOOL</h1>
+          <p>Academic &amp; Examination Management System • Hai District Council</p>
+        </div>
+      </div>
+      <div class="filters">
+        <label class="filter-box">
+          <span>Year:</span>
+          <select id="yearSelect" onchange="refreshState()"></select>
+        </label>
+        <label class="filter-box">
+          <span>Term:</span>
+          <select id="termSelect" onchange="refreshState()">
+            <option value="MUHULA WA KWANZA">Term I</option>
+            <option value="MUHULA WA PILI" selected>Term II</option>
+          </select>
+        </label>
+        <label class="filter-box">
+          <span>Exam:</span>
+          <select id="examSelect" onchange="refreshState()">
+            <option value="WEEKLY TEST" selected>Weekly Test</option>
+            <option value="MONTHLY TEST">Monthly Test</option>
+            <option value="MID-TERM TEST">Mid-Term Test</option>
+            <option value="TERMINAL EXAM">Terminal Exam</option>
+            <option value="ANNUAL EXAM">Annual Exam</option>
+          </select>
+        </label>
+        <label class="filter-box role-box">
+          <span>Role:</span>
+          <select id="roleSelect" onchange="handleRoleChange()">
+            <option value="academic" selected>Academic Master</option>
+            <option value="headmaster">Head of School</option>
+            <option value="class_teacher">Class Teacher</option>
+            <option value="subject_teacher">Subject Teacher</option>
+            <option value="accountant">Accountant</option>
+          </select>
+        </label>
+        <span id="backupControlsWrap" class="backup-controls-wrap hidden" style="display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+          <button type="button" id="btnSaveFullBackup" class="btn-sm btn-copy" onclick="saveFullBackup()">Save Full Backup</button>
+          <button type="button" id="btnRestoreBackup" class="btn-sm btn-copy" onclick="triggerRestoreBackup()">Restore Backup</button>
+          <input type="file" id="restoreBackupInput" accept=".json,application/json" class="hidden" onchange="restoreFullBackup(event)" />
+          <span id="backupStatusText" class="muted" style="font-size: 12px;"></span>
+        </span>
+        <button type="button" class="btn-sm btn-logout" onclick="logoutUser()">Logout</button>
+      </div>
+    </header>
+    <nav class="tabs-bar no-print">
+      <div class="tabs-inner">
+        <button type="button" id="tabNews" class="tab-btn" data-tab="newsSection" onclick="switchTab('newsSection')">
+          News <span id="newsBadgeCount" class="news-count-pill hidden">0</span>
+        </button>
+        <button type="button" id="tabReport" class="tab-btn active" data-tab="reportSection" onclick="switchTab('reportSection')">Student Report</button>
+        <button type="button" id="tabMarks" class="tab-btn" data-tab="marksSection" onclick="switchTab('marksSection')">
+          <span id="marksTabLabel">Enter Marks</span>
+          <span id="pendingMarksBadgeCount" class="news-count-pill hidden">0</span>
+        </button>
+        <button type="button" id="tabAnalysis" class="tab-btn" data-tab="analysisSection" onclick="switchTab('analysisSection')">Results Analysis</button>
+        <button type="button" id="tabTimeTable" class="tab-btn hidden" data-tab="timetableSection" onclick="switchTab('timetableSection')">TimeTable</button>
+        <button type="button" id="tabSms" class="tab-btn" data-tab="smsSection" onclick="switchTab('smsSection')">Send Results To Parent</button>
+        <button type="button" id="tabSettings" class="tab-btn" data-tab="settingsSection" onclick="switchTab('settingsSection')">Additional Information</button>
+      </div>
+    </nav>
+    <main class="container">
+      <div id="contextBanner" class="banner no-print"></div>
+      <div id="hosApprovalBanner" class="hos-box no-print hidden"></div>
+      <div id="academicPendingMarksAlert" class="review-box no-print hidden"></div>
+      <!-- TAB 0: NEWS & ANNOUNCEMENTS -->
+      <section id="newsSection" class="tab-panel card hidden">
+        <div class="section-header no-print">
+          <div>
+            <h2>School News, Announcements &amp; Published Noticeboard Results</h2>
+            <p class="muted">Official announcements from Head of School &amp; Academic Master, plus published noticeboard result PDF documents visible to all staff.</p>
+          </div>
+          <div class="report-controls">
+            <button type="button" class="btn-sm btn-copy" onclick="markAllNewsAsRead()">Mark All as Read</button>
+          </div>
+        </div>
+        <div id="newsPublisherBox" class="news-publisher-box no-print hidden">
+          <div class="register-title">Publish Announcement or Noticeboard Results PDF to NEWS</div>
+          <div class="news-publish-grid">
+            <div class="auth-field">
+              <label for="newsTitleInput">Headline / Title</label>
+              <input id="newsTitleInput" type="text" placeholder="e.g. Staff Briefing / Form I Weekly Test Results" />
+            </div>
+            <div class="auth-field">
+              <label for="newsPostTypeSelect">Post Type</label>
+              <select id="newsPostTypeSelect" onchange="toggleNewsPublishMode()">
+                <option value="announcement" selected>Announcement (With Optional Photo)</option>
+                <option id="optPublishResults" value="results_pdf">Noticeboard Results PDF Document (Select Class)</option>
+              </select>
+            </div>
+            <div id="newsClassWrap" class="auth-field hidden">
+              <label for="newsClassSelect">Select Class (Darasa) for Noticeboard Results</label>
+              <select id="newsClassSelect">
+                <option value="I" selected>Form I</option>
+                <option value="II">Form II</option>
+                <option value="III">Form III</option>
+                <option value="IV">Form IV</option>
+              </select>
+            </div>
+            <div id="newsImageWrap" class="auth-field">
+              <label for="newsImageInput">Attach Photo (Optional)</label>
+              <input id="newsImageInput" type="file" accept="image/*" onchange="handleNewsImageUpload(event)" />
+            </div>
+          </div>
+          <div id="newsImagePreviewWrap" class="news-img-preview-wrap hidden">
+            <img id="newsImagePreview" src="" alt="Preview" class="news-preview-img" />
+            <button type="button" class="btn-sm btn-delete" onclick="clearNewsImageDraft()">Remove Photo</button>
+          </div>
+          <div class="auth-field" style="margin-top: 10px;">
+            <label for="newsBodyInput">Details / Description</label>
+            <textarea id="newsBodyInput" rows="3" class="news-textarea" placeholder="Write announcement details or notes..."></textarea>
+          </div>
+          <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-primary" onclick="publishNewsPost()">Publish to NEWS</button>
+          </div>
+        </div>
+        <div id="newsFeedContainer" class="news-feed-list"></div>
+        <div id="newsPdfViewerModal" class="news-pdf-viewer hidden">
+          <div class="news-pdf-toolbar no-print">
+            <div>
+              <strong>Published Noticeboard Results — PDF Document View</strong>
+              <span id="newsPdfMetaLabel" class="muted" style="margin-left: 8px;"></span>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-primary" onclick="printPublishedNewsPdf()">Save as PDF / Print</button>
+              <button type="button" class="btn-sm btn-copy" onclick="closeNewsPdfViewer()">Close Viewer</button>
+            </div>
+          </div>
+          <div id="newsPdfDocumentBody" class="news-pdf-doc-body"></div>
+        </div>
+        <div id="hosUserManagementBox" class="hos-user-mgmt-box no-print hidden">
+          <div class="register-title">Head of School: Staff Account Access Control (Revoke Transferred Staff Accounts)</div>
+          <p class="muted" style="margin-bottom: 10px;">Delete user accounts of staff who have transferred to another station so they can no longer access this system.</p>
+          <div class="table-wrap">
+            <table id="hosStaffAccountsTable" class="data-table"></table>
+          </div>
+        </div>
+      </section>
+      <!-- TAB 1: STUDENT REPORT -->
+      <section id="reportSection" class="tab-panel">
+        <div class="card no-print" style="margin-bottom: 16px;">
+          <div class="section-header">
+            <div>
+              <h2>1. Student Progress Report (Kiswahili Parent Report &amp; PDF)</h2>
+              <p class="muted">Chagua darasa/kidato na mwanafunzi, au chapisha ripoti za darasa zima kwa wakati mmoja.</p>
+            </div>
+            <div class="report-controls">
+              <label for="reportFormSelect" style="font-weight:bold;">Darasa:</label>
+              <select id="reportFormSelect" onchange="populateReportStudents()">
+                <option value="I" selected>Form I</option>
+                <option value="II">Form II</option>
+                <option value="III">Form III</option>
+                <option value="IV">Form IV</option>
+              </select>
+              <label for="reportStudentSelect" style="font-weight:bold;">Mwanafunzi:</label>
+              <select id="reportStudentSelect" onchange="renderReport()"></select>
+              <button type="button" id="btnPrintWholeClass" class="btn-sm btn-meeting hidden" onclick="printWholeClassReports()">Print Whole Class</button>
+              <button type="button" class="btn-primary" onclick="window.print()">Print / Save as PDF</button>
+            </div>
+          </div>
+          <div id="accountantFeesBox" class="accountant-box hidden">
+            <div class="formula-title">Accountant Panel: Chagua Darasa Kujaza C. Michango Mbalimbali na Madeni</div>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+              <label for="accountantFormSelect" style="font-weight:bold;">Chagua Darasa:</label>
+              <select id="accountantFormSelect" onchange="renderAccountantClassTable()">
+                <option value="I" selected>Form I</option>
+                <option value="II">Form II</option>
+                <option value="III">Form III</option>
+                <option value="IV">Form IV</option>
+              </select>
+              <button type="button" class="btn-primary" onclick="saveAccountantClassTable()">Save Class Fees/Debts</button>
+            </div>
+            <div class="table-wrap" style="margin-bottom:12px;">
+              <table id="accountantClassTable" class="data-table"></table>
+            </div>
+            <div class="formula-title">Au Hariri Mwanafunzi Mmoja Aliyechaguliwa Juu:</div>
+            <div id="accountantFeesInputs" class="mini-form-grid" style="max-width: 520px;"></div>
+            <div style="margin-top: 8px;">
+              <button type="button" class="btn-sm btn-sms" onclick="saveAccountantFees()">Save Selected Student</button>
+            </div>
+          </div>
+          <div id="classTeacherClassBox" class="accountant-box hidden">
+            <div class="formula-title">Class Teacher Panel: Chagua Darasa Kujaza B. Tabia na Mwenendo, Maoni &amp; Jina/Sahihi</div>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+              <label for="classMetaFormSelect" style="font-weight:bold;">Chagua Darasa:</label>
+              <select id="classMetaFormSelect" onchange="renderClassTeacherMetaTable()">
+                <option value="I" selected>Form I</option>
+                <option value="II">Form II</option>
+                <option value="III">Form III</option>
+                <option value="IV">Form IV</option>
+              </select>
+              <button type="button" class="btn-primary" onclick="saveClassTeacherMetaTable()">Save Class Conduct &amp; Comments</button>
+            </div>
+            <div class="table-wrap">
+              <table id="classTeacherMetaTable" class="data-table"></table>
+            </div>
+          </div>
+          <div id="academicReportConfigBox" class="report-formula-box">
+            <div class="formula-title">Academic Master: Term Report Formula (MAZOEZI &amp; MTIHANI WA MUHULA)</div>
+            <div class="formula-grid">
+              <div>
+                <label class="formula-label">1. Select Exams Combined into <strong>MAZOEZI</strong> (Average):</label>
+                <div class="checkbox-row">
+                  <label><input type="checkbox" class="mazoezi-chk" value="WEEKLY TEST" checked /> Weekly Test</label>
+                  <label><input type="checkbox" class="mazoezi-chk" value="MONTHLY TEST" checked /> Monthly Test</label>
+                  <label><input type="checkbox" class="mazoezi-chk" value="MID-TERM TEST" checked /> Mid-Term Test</label>
+                </div>
+              </div>
+              <div>
+                <label class="formula-label" for="termFinalExamSelect">2. Select Term Exam (<strong>MTIHANI WA MUHULA</strong>):</label>
+                <select id="termFinalExamSelect" class="formula-select">
+                  <option value="TERMINAL EXAM">Terminal Exam (Term I)</option>
+                  <option value="ANNUAL EXAM" selected>Annual Exam (Term II)</option>
+                </select>
+              </div>
+              <div style="display: flex; align-items: flex-end;">
+                <button type="button" class="btn-primary" onclick="saveReportFormulaConfig()">Save</button>
+              </div>
+            </div>
+            <div id="formulaStatusText" class="formula-status"></div>
+          </div>
+          <details id="staffMetaEditor" class="meta-editor">
+            <summary>Edit Selected Student Conduct, Contributions/Debts &amp; Teacher Comments</summary>
+            <div class="meta-grid">
+              <div id="behaviorEditorGroup">
+                <h4>B. Tabia na Mwenendo</h4>
+                <div id="behaviorInputs" class="mini-form-grid"></div>
+              </div>
+              <div id="feesEditorGroup">
+                <h4>C. Michango Mbalimbali na Madeni</h4>
+                <div id="feesInputs" class="mini-form-grid"></div>
+              </div>
+              <div id="commentsEditorGroup" class="full-span">
+                <h4>Maoni ya Walimu</h4>
+                <div class="comments-grid">
+                  <input id="inpClassTeacherName" type="text" placeholder="Class Teacher Name / Signature" onchange="saveStudentMeta()" />
+                  <input id="inpClassComment" type="text" placeholder="Class Teacher Comment" onchange="saveStudentMeta()" />
+                  <input id="inpHeadComment" type="text" placeholder="Head of School Comment" onchange="saveStudentMeta()" />
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+        <div id="printableReport" class="report-sheet">
+          <div class="rep-header">
+            <img id="repLogoLeft" src="logo.png" alt="School Logo" class="rep-logo" />
+            <div class="rep-title-block">
+              <div class="rep-gov">PRIME MINISTER OFFICE TAMISEMI</div>
+              <div class="rep-council">KILIMANJARO REGION, HAI DISTRICT COUNCIL</div>
+              <div class="rep-school">TAMBARARE SECONDARY SCHOOL</div>
+              <div id="repExamHeading" class="rep-exam">TAARIFA YA MAENDELEO YA TAALUMA</div>
+              <div class="rep-sub">TAARIFA YA MAENDELEO YA MWANAFUNZI</div>
+            </div>
+            <div class="rep-spacer"></div>
+          </div>
+          <table class="rep-meta-table">
+            <tr>
+              <td id="repTermYear" style="width: 58%; font-weight: bold;">MUHULA WA PILI YA MWAKA 2026</td>
+              <td style="width: 15%; font-weight: bold;">TAREHE:</td>
+              <td id="repDateCell" style="width: 27%; text-align: center; font-weight: bold;"></td>
+            </tr>
+            <tr>
+              <td colspan="2"><strong>JINA:</strong> &nbsp;&nbsp; <span id="repStudentName"></span></td>
+              <td><strong>KIDATO:</strong> &nbsp;&nbsp;&nbsp;&nbsp; <span id="repStudentForm"></span></td>
+            </tr>
+          </table>
+          <div class="rep-body-grid">
+            <div class="rep-col-left">
+              <div class="rep-box-title">A. MATOKEO YA MITIHANI</div>
+              <table class="rep-table">
+                <thead>
+                  <tr>
+                    <th style="text-align: left; width: 22%;">MASOMO</th>
+                    <th colspan="2" style="width: 18%;">MAZOEZI</th>
+                    <th colspan="2" style="width: 18%;">MTIHANI WA MUHULA</th>
+                    <th colspan="2" style="width: 18%;">WASTANI</th>
+                    <th class="v-th" style="width: 7%;"><span>DARAJA</span></th>
+                    <th style="width: 17%;">MAONI</th>
+                  </tr>
+                </thead>
+                <tbody id="repSubjectsBody"></tbody>
+              </table>
+            </div>
+            <div class="rep-col-right">
+              <div class="rep-box-title">B. TABIA NA MWENENDO</div>
+              <table class="rep-table" id="repBehaviorBody"></table>
+              <div class="rep-box-title" style="margin-top: 4px;">C. MICHANGO MBALIMBALI NA MADENI</div>
+              <table class="rep-table" id="repFeesBody"></table>
+              <div class="rep-box-title" style="margin-top: 4px;">D. TAFSIRI YA VIWANGO VYA UFAULU</div>
+              <table class="rep-table" style="text-align: center;">
+                <thead>
+                  <tr>
+                    <th>ALAMA</th>
+                    <th>DARAJA</th>
+                    <th>MAELEZO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>75 - 100</td><td>A</td><td>VIZURI SANA</td></tr>
+                  <tr><td>65 - 74</td><td>B</td><td>VIZURI</td></tr>
+                  <tr><td>45 - 64</td><td>C</td><td>WASTANI</td></tr>
+                  <tr><td>30 - 44</td><td>D</td><td>DHAIFU</td></tr>
+                  <tr><td>00 - 29</td><td>F</td><td>MBAYA</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <table class="rep-meta-table" style="margin-top: 6px;">
+            <tr>
+              <td style="width: 56%; font-weight: bold;">AMEKUWA NAFASI YA: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span id="repPos"></span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; KATI YA: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span id="repOutOf"></span></td>
+              <td style="width: 44%; font-weight: bold;">DIVISHENI: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span id="repDiv"></span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; POINT &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span id="repPts"></span></td>
+            </tr>
+          </table>
+          <div class="rep-signatures">
+            <div class="sig-grid">
+              <span class="sig-label">Maoni ya Mwl wa Darasa:</span>
+              <span id="repClassComment" class="sig-value italic"></span>
+              <span></span>
+            </div>
+            <div class="sig-grid">
+              <span class="sig-label">Jina/Sahihi ya Mwl wa Darasa:</span>
+              <span id="repClassTeacher" class="sig-value bold"></span>
+              <span class="sig-visual-box">
+                <img id="repClassSigImg" src="" alt="Class Teacher Signature" class="sig-img hidden" />
+                <span id="repClassSign" class="sig-init bold"></span>
+              </span>
+            </div>
+            <div class="sig-grid" style="margin-top: 6px;">
+              <span class="sig-label">Maoni ya Mkuu wa Shule:</span>
+              <span id="repHeadComment" class="sig-value italic"></span>
+              <span></span>
+            </div>
+            <div class="sig-grid">
+              <span class="sig-label">Jina/Sahihi Mkuu wa Shule:</span>
+              <span id="repHeadMaster" class="sig-value bold"></span>
+              <span class="sig-visual-box">
+                <img id="repHeadSigImg" src="" alt="Head of School Signature" class="sig-img hidden" />
+                <span id="repHeadSign" class="sig-init bold"></span>
+              </span>
+            </div>
+          </div>
+          <div class="rep-footer">
+            <div id="repPhonesText">Imetolewa na ofisi ya taaluma simu namba </div>
+            <div id="repClosingText" class="bold"></div>
+          </div>
+        </div>
+        <div id="bulkClassReportsContainer" class="hidden"></div>
+      </section>
+      <!-- TAB 2: MASTER SHEET / ENTER MARKS -->
+      <section id="marksSection" class="tab-panel card hidden">
+        <div class="section-header no-print">
+          <div>
+            <h2 id="marksSectionHeading">2. Enter &amp; Process Student Marks</h2>
+            <p id="marksSubtitle" class="muted">Scores are saved by Year, Term, and Examination selected in the top bar.</p>
+          </div>
+          <div class="form-filter">
+            <label for="marksFormSelect">Form:</label>
+            <select id="marksFormSelect" onchange="onMarksFormChange()">
+              <option value="I" selected>Form I</option>
+              <option value="II">Form II</option>
+              <option value="III">Form III</option>
+              <option value="IV">Form IV</option>
+            </select>
+            <span id="subjectTeacherFilterWrap" class="hidden">
+              <label for="teacherSubjectSelect">Subject:</label>
+              <select id="teacherSubjectSelect" onchange="renderMarksTable()"></select>
+            </span>
+            <button type="button" id="btnSendSubjectToAcademic" class="btn-primary hidden" onclick="sendSubjectToAcademic()">Send to Academic Office</button>
+            <button type="button" id="btnPrintSubjectOnly" class="btn-sm btn-meeting hidden" onclick="printSubjectResultsOnly()">Print Subject Results</button>
+          </div>
+        </div>
+        <div id="subjectTeacherSubmissionNotice" class="workflow-status no-print hidden"></div>
+        <div id="workflowStatusBadge" class="workflow-status no-print"></div>
+        <div id="academicSubjectReviewBox" class="review-box no-print hidden"></div>
+        <div id="addStudentBar" class="register-box no-print">
+          <div class="register-title">Register Student &amp; Assign Subjects (EDK, SPORTS AND GAMES &amp; COMPUTER SCIENCE for Form I; CIVICS for Form IV)</div>
+          <div class="add-student-row">
+            <input id="newStudentName" type="text" placeholder="Student full name (e.g. JOHN MUSA)" />
+            <select id="newStudentGender">
+              <option value="M" selected>Sex: M</option>
+              <option value="F">Sex: F</option>
+            </select>
+            <select id="newStudentForm" onchange="renderRegistrationSubjects()">
+              <option value="I" selected>Class: Form I</option>
+              <option value="II">Class: Form II</option>
+              <option value="III">Class: Form III</option>
+              <option value="IV">Class: Form IV</option>
+            </select>
+            <input id="newStudentPhone" type="text" placeholder="Enter parent phone no. (07...)" />
+            <button type="button" class="btn-primary" onclick="addStudent()">Save</button>
+          </div>
+          <div class="reg-subjects-wrap">
+            <div class="reg-sub-header">
+              <span><strong>Select Student Subjects:</strong></span>
+              <div>
+                <button type="button" class="btn-sm btn-copy" onclick="toggleAllRegSubjects(true)">Select All</button>
+                <button type="button" class="btn-sm btn-copy" onclick="toggleAllRegSubjects(false)">Clear All</button>
+              </div>
+            </div>
+            <div id="regSubjectsChecklist" class="reg-subjects-grid"></div>
+          </div>
+          <div id="removeStudentSubjectBox" class="remove-subject-box" style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cbd5e1;">
+            <div class="register-title" style="margin-bottom: 8px;">Unenroll / Remove Student From a Specific Subject</div>
+            <div class="add-student-row">
+              <select id="removeSubjectStudentSelect" onchange="populateStudentAssignedSubjects()"></select>
+              <select id="removeAssignedSubjectSelect"></select>
+              <button type="button" class="btn-sm btn-delete" onclick="removeStudentFromSubject()">Remove Subject</button>
+            </div>
+          </div>
+        </div>
+        <div id="subjectPrintHeading" class="subject-print-header hidden"></div>
+        <div class="table-wrap">
+          <table id="marksTable" class="data-table"></table>
+        </div>
+      </section>
+      <!-- TAB 3: RESULTS ANALYSIS -->
+      <section id="analysisSection" class="tab-panel card hidden">
+        <div class="section-header no-print">
+          <div>
+            <h2>3. Results Analysis &amp; Noticeboard</h2>
+            <p class="muted">Overall performance, GPA, divisions, gender breakdown, subject codes, and official noticeboard results sheet.</p>
+          </div>
+          <div class="report-controls">
+            <select id="analysisFormSelect" onchange="renderAnalysis()">
+              <option value="ALL" selected>Whole School (I–IV)</option>
+              <option value="I">Form I</option>
+              <option value="II">Form II</option>
+              <option value="III">Form III</option>
+              <option value="IV">Form IV</option>
+            </select>
+            <select id="analysisFilterSelect" onchange="renderAnalysis()">
+              <option value="ALL" selected>All Students</option>
+              <option value="PASSED">Passed (Div I–IV)</option>
+              <option value="DIV_1_3">Divisions I – III</option>
+              <option value="FAILED">Failed (Div 0)</option>
+            </select>
+            <button type="button" id="btnSendAnalysisToHos" class="btn-primary hidden" onclick="sendAnalysisResultsToHos()">Send result to H.O.S</button>
+            <button type="button" class="btn-sm btn-copy" onclick="exportAnalysisCSV()">Export CSV</button>
+            <button type="button" class="btn-primary" onclick="window.print()">Print / Save Analysis</button>
+          </div>
+        </div>
+        <div id="analysisHosStatusBadge" class="workflow-status no-print hidden"></div>
+        <div id="noticeboardSheet" class="noticeboard-sheet" style="margin-top: 14px;">
+          <div class="nb-header">
+            <img id="nbLogoLeft" src="logo.png" alt="School Logo" class="nb-logo" />
+            <div class="nb-title-wrap">
+              <div class="nb-top-line">PRIME MINISTER OFFICE TAMISEMI</div>
+              <div class="nb-sub-line">KILIMANJARO REGION, HAI DISTRICT COUNCIL</div>
+              <div class="nb-school-line">TAMBARARE SECONDARY SCHOOL</div>
+              <div id="nbFormHeading" class="nb-form-line">FORM I</div>
+              <div id="nbExamHeading" class="nb-exam-line">WEEKLY TEST EXAMINATIONS RESULTS</div>
+            </div>
+            <div class="nb-logo-spacer"></div>
+          </div>
+          <div class="nb-section-title">DIVISION PERFORMANCE SUMMARY</div>
+          <div class="table-wrap">
+            <table id="nbDivisionSummaryTable" class="nb-table center-table"></table>
+          </div>
+          <div class="nb-section-title" style="margin-top: 12px;">STUDENT EXAMINATION RESULTS</div>
+          <div class="table-wrap">
+            <table id="nbStudentsTable" class="nb-table detailed-subjects-print"></table>
+          </div>
+        </div>
+        <div class="necta-block" style="margin-top: 14px;">
+          <div class="necta-title">CLASS OVERALL PERFORMANCE</div>
+          <table class="necta-table">
+            <tbody>
+              <tr>
+                <td class="necta-label">TOTAL PASSED CANDIDATES</td>
+                <td id="anaTotalPassed" class="necta-val">0</td>
+              </tr>
+              <tr>
+                <td class="necta-label">EXAMINATION CLASS GPA</td>
+                <td id="anaClassGpa" class="necta-val">0.0000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="necta-block" style="margin-top: 12px;">
+          <div class="necta-title">CLASS DIVISION PERFORMANCE</div>
+          <div class="table-wrap">
+            <table id="divisionTable" class="necta-table center-table"></table>
+          </div>
+        </div>
+        <div class="necta-block" style="margin-top: 12px;">
+          <div class="necta-title">GENDER PERFORMANCE</div>
+          <div class="table-wrap">
+            <table id="genderPerformanceTable" class="necta-table center-table"></table>
+          </div>
+        </div>
+        <div class="necta-block" style="margin-top: 12px;">
+          <div class="necta-title">CLASS SUBJECTS PERFORMANCE</div>
+          <div class="table-wrap">
+            <table id="subjectAnalysisTable" class="necta-table"></table>
+          </div>
+        </div>
+        <div class="analysis-grid-2">
+          <div class="analysis-box">
+            <h3>Top Performers &amp; Support Watchlist</h3>
+            <div id="topStudentsBox" class="highlight-box"></div>
+          </div>
+          <div class="analysis-box">
+            <h3>Grade Distribution Chart (A – F)</h3>
+            <canvas id="gradesChartCanvas" width="440" height="220" class="chart-canvas"></canvas>
+          </div>
+        </div>
+      </section>
+      <!-- TAB 4.5: TIMETABLE & INVIGILATION (ACADEMIC MASTER ONLY) -->
+      <section id="timetableSection" class="tab-panel card hidden">
+        <div class="section-header no-print">
+          <div>
+            <h2>Examination TimeTable &amp; Invigilation Time Table</h2>
+            <p class="muted">Select a day first, choose up to 2 subjects for that day, set start/end times (AM = Morning Session, PM = Afternoon Session), and auto-generate balanced invigilation duties.</p>
+          </div>
+          <div class="report-controls">
+            <button type="button" id="btnShowExamTimetableMode" class="btn-primary" onclick="switchTimetableMode('exam')">Examination TimeTable</button>
+            <button type="button" id="btnShowInvigilationMode" class="btn-sm btn-copy" onclick="switchTimetableMode('invigilation')">Invigilation Time Table</button>
+          </div>
+        </div>
+        <!-- EXAMINATION TIMETABLE PANEL -->
+        <div id="examTimetablePanel">
+          <div class="register-box no-print" style="margin-top: 14px;">
+            <div class="register-title">Create / Edit Examination TimeTable (Max 2 Subjects per Day/Session)</div>
+            <div class="news-publish-grid">
+              <div class="auth-field">
+                <label for="ttExamTypeSelect">Examination Type</label>
+                <select id="ttExamTypeSelect" onchange="syncExamTimetableHeader()">
+                  <option value="WEEKLY TEST">Weekly Test</option>
+                  <option value="MONTHLY TEST">Monthly Test</option>
+                  <option value="MID-TERM TEST">Mid-Term Test</option>
+                  <option value="TERMINAL EXAM" selected>Terminal Exam</option>
+                  <option value="ANNUAL EXAM">Annual Exam</option>
+                </select>
+              </div>
+              <div class="auth-field">
+                <label for="ttFormSelect">Form / Class</label>
+                <select id="ttFormSelect" onchange="syncExamTimetableHeader()">
+                  <option value="ALL">Whole School (Form I – IV)</option>
+                  <option value="I" selected>Form I</option>
+                  <option value="II">Form II</option>
+                  <option value="III">Form III</option>
+                  <option value="IV">Form IV</option>
+                </select>
+              </div>
+              <div class="auth-field">
+                <label for="ttDaySelect">1. Select Day of Week</label>
+                <select id="ttDaySelect" onchange="onTimetableDaySelected()">
+                  <option value="">-- Select Day --</option>
+                  <option value="MONDAY">Monday</option>
+                  <option value="TUESDAY">Tuesday</option>
+                  <option value="WEDNESDAY">Wednesday</option>
+                  <option value="THURSDAY">Thursday</option>
+                  <option value="FRIDAY">Friday</option>
+                </select>
+              </div>
+              <div class="auth-field">
+                <label for="ttDateInput">Exam Date</label>
+                <input id="ttDateInput" type="date" />
+              </div>
+              <div class="auth-field">
+                <label for="ttStartTimeInput">Start Time (AM / PM)</label>
+                <input id="ttStartTimeInput" type="time" onchange="syncExamTimetableHeader()" />
+              </div>
+              <div class="auth-field">
+                <label for="ttEndTimeInput">End Time (AM / PM)</label>
+                <input id="ttEndTimeInput" type="time" onchange="syncExamTimetableHeader()" />
+              </div>
+              <div class="auth-field">
+                <label for="ttVenueInput">Venue / Room</label>
+                <input id="ttVenueInput" type="text" placeholder="e.g. Hall A / Class I" />
+              </div>
+            </div>
+            <div id="ttDaySubjectsWrap" class="reg-subjects-wrap">
+              <div class="reg-sub-header">
+                <span><strong>2. Select Subjects for Selected Day (Maximum 2 Subjects):</strong></span>
+                <span id="ttSelectedDayBadge" class="pending-pill">Select Day First</span>
+              </div>
+              <div id="ttSubjectsChecklist" class="reg-subjects-grid"></div>
+              <div style="margin-top: 8px;">
+                <input id="ttSubjectInput" type="text" placeholder="Or type/confirm up to 2 subjects (e.g. PHYSICS, KISWAHILI)" style="width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;" />
+              </div>
+            </div>
+            <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-primary" onclick="addOrUpdateExamTimetableSlot()">Add / Update Slot</button>
+              <button type="button" class="btn-sm btn-copy" onclick="clearExamTimetableForm()">Clear Fields</button>
+              <button type="button" class="btn-sm btn-sms" onclick="saveExamTimetable()">Save TimeTable</button>
+              <button type="button" class="btn-sm btn-meeting" onclick="downloadExamTimetable()">Download TimeTable</button>
+              <button type="button" class="btn-sm btn-copy" onclick="enableEditExamTimetable()">Edit TimeTable</button>
+            </div>
+          </div>
+          <div id="examTimetableSheet" class="noticeboard-sheet" style="margin-top: 16px;">
+            <div class="nb-header">
+              <img id="ttLogoLeft" src="logo.png" alt="School Logo" class="nb-logo" />
+              <div class="nb-title-wrap">
+                <div class="nb-top-line">PRIME MINISTER OFFICE TAMISEMI</div>
+                <div class="nb-sub-line">KILIMANJARO REGION, HAI DISTRICT COUNCIL</div>
+                <div class="nb-school-line">TAMBARARE SECONDARY SCHOOL</div>
+                <div id="ttFormHeading" class="nb-form-line">FORM I</div>
+                <div id="ttExamHeading" class="nb-exam-line">TERMINAL EXAM TIME TABLE</div>
+              </div>
+              <div class="nb-logo-spacer"></div>
+            </div>
+            <div class="table-wrap" style="margin-top: 12px;">
+              <table id="examTimetableTable" class="nb-table center-table"></table>
+            </div>
+          </div>
+        </div>
+        <!-- INVIGILATION TIME TABLE PANEL -->
+        <div id="invigilationTimetablePanel" class="hidden" style="margin-top: 14px;">
+          <div class="register-box no-print">
+            <div class="register-title">Register School Invigilators &amp; Auto-Generate Invigilation Time Table</div>
+            <div class="add-student-row">
+              <input id="invigilatorNameInput" type="text" placeholder="Enter teacher / invigilator full name..." />
+              <button type="button" class="btn-primary" onclick="registerInvigilator()">Register Teacher</button>
+            </div>
+            <div id="registeredInvigilatorsList" style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;"></div>
+            <hr style="margin: 14px 0; border: none; border-top: 1px solid #cbd5e1;" />
+            <div class="news-publish-grid">
+              <div class="auth-field">
+                <label for="invigExamTimetableFile">Upload Examination TimeTable File (.json / .csv)</label>
+                <input id="invigExamTimetableFile" type="file" accept=".json,.csv,application/json,text/csv" onchange="handleInvigExamTimetableUpload(event)" />
+              </div>
+              <div class="auth-field">
+                <label for="invigSlotsPerSessionInput">Invigilators Needed per Exam Session</label>
+                <input id="invigSlotsPerSessionInput" type="number" min="1" max="20" value="2" />
+              </div>
+            </div>
+            <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-primary" onclick="generateInvigilationTimeTable()">Auto-Generate Invigilation Time Table</button>
+              <button type="button" class="btn-sm btn-sms" onclick="saveInvigilationTimeTable()">Save TimeTable</button>
+              <button type="button" class="btn-sm btn-meeting" onclick="downloadInvigilationTimeTable()">Download TimeTable</button>
+              <button type="button" class="btn-sm btn-copy" onclick="toggleEditInvigilationTimeTable()">Edit TimeTable</button>
+            </div>
+          </div>
+          <div id="invigilationTimetableSheet" class="noticeboard-sheet" style="margin-top: 16px;">
+            <div class="nb-header">
+              <img id="invigLogoLeft" src="logo.png" alt="School Logo" class="nb-logo" />
+              <div class="nb-title-wrap">
+                <div class="nb-top-line">PRIME MINISTER OFFICE TAMISEMI</div>
+                <div class="nb-sub-line">KILIMANJARO REGION, HAI DISTRICT COUNCIL</div>
+                <div class="nb-school-line">TAMBARARE SECONDARY SCHOOL</div>
+                <div id="invigSubHeading" class="nb-form-line">EXAMINATION SUPERVISION SCHEDULE</div>
+                <div class="nb-exam-line">INVIGILATION TIME TABLE</div>
+              </div>
+              <div class="nb-logo-spacer"></div>
+            </div>
+            <div class="table-wrap" style="margin-top: 12px;">
+              <table id="invigilationTimetableTable" class="nb-table center-table"></table>
+            </div>
+            <div class="table-wrap" style="margin-top: 12px;">
+              <table id="invigilationWorkloadSummaryTable" class="nb-table center-table"></table>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- TAB 4: SEND RESULTS TO PARENT -->
+      <section id="smsSection" class="tab-panel card hidden">
+        <div class="section-header">
+          <div>
+            <h2>4. Send Results To Parent &amp; Meeting Notices</h2>
+            <p class="muted">Prepare student examination SMS messages in Kiswahili, send to all parents at once, and track opened/read messages.</p>
+          </div>
+          <div class="form-filter">
+            <label for="smsFormSelect">Form:</label>
+            <select id="smsFormSelect" onchange="renderSmsPanel()">
+              <option value="I" selected>Form I</option>
+              <option value="II">Form II</option>
+              <option value="III">Form III</option>
+              <option value="IV">Form IV</option>
+            </select>
+            <label for="smsStudentSelect">Student:</label>
+            <select id="smsStudentSelect" onchange="renderPreparedSms()"></select>
+            <button type="button" class="btn-primary" onclick="sendAllResultsToParents()">Send Result (All Parents)</button>
+          </div>
+        </div>
+        <div class="sms-grid" style="margin-top: 14px;">
+          <div>
+            <label for="preparedSmsBox"><strong>Prepared Result SMS (Kiswahili):</strong></label>
+            <textarea id="preparedSmsBox" rows="6" class="news-textarea"></textarea>
+            <div style="margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-sm btn-copy" onclick="copyPreparedSms()">Copy SMS</button>
+              <a id="smsDirectLink" href="#" class="btn-sm btn-sms">Open SMS App</a>
+              <button type="button" class="btn-sm btn-sms" onclick="sendAllResultsToParents()">Send Result to All</button>
+            </div>
+          </div>
+          <div>
+            <label for="meetingSmsBox"><strong>Tangazo la Mkutano wa Wazazi:</strong></label>
+            <div class="mini-form-grid" style="margin-bottom: 8px;">
+              <input id="meetingDateInput" type="text" placeholder="Tarehe (mf. 20/12/2026)" />
+              <input id="meetingTimeInput" type="text" placeholder="Muda (mf. Saa 3:00 Asubuhi)" />
+              <input id="meetingVenueInput" type="text" placeholder="Mahali (mf. Ukumbi wa Shule)" />
+              <input id="meetingAgendaInput" type="text" placeholder="Ajenda kuu" />
+            </div>
+            <textarea id="meetingSmsBox" rows="4" class="news-textarea"></textarea>
+            <div style="margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-sm btn-meeting" onclick="saveMeetingNotice()">Update Notice</button>
+              <button type="button" class="btn-sm btn-copy" onclick="copyMeetingSms()">Copy Notice</button>
+              <button type="button" class="btn-primary" onclick="sendMeetingNoticeToAllParents()">Send Meeting Notice (All)</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top: 14px;">
+          <table id="smsTable" class="data-table"></table>
+        </div>
+        <!-- MESSAGE OPENED / READ RECEIPT REPORT -->
+        <div class="necta-block" style="margin-top: 18px;">
+          <div class="necta-title">PARENT MESSAGE READ / OPENED REPORT (MATOKEO &amp; VIKAO)</div>
+          <div class="table-wrap">
+            <table id="smsReadReportTable" class="data-table"></table>
+          </div>
+        </div>
+      </section>
+      <!-- TAB 5: ADDITIONAL INFORMATION -->
+      <section id="settingsSection" class="tab-panel card hidden">
+        <h2>5. Additional Information — School Logo, Staff Names &amp; Signatures</h2>
+        <p class="muted">Configure school logo, dates, contacts, Head of School, and Class Teachers so reports populate automatically.</p>
+        <div class="settings-grid">
+          <div>
+            <label><strong>Upload School Logo (PNG / JPG):</strong></label>
+            <input type="file" accept="image/*" onchange="handleLogoUpload(event)" />
+          </div>
+          <div>
+            <label><strong>Report Date:</strong></label>
+            <input id="cfgReportDate" type="text" placeholder="e.g. 10.11.2026" onchange="saveSchoolSettings()" />
+          </div>
+          <div>
+            <label><strong>Academic Office Phone Numbers:</strong></label>
+            <input id="cfgOfficePhones" type="text" placeholder="e.g. 0714671177" onchange="saveSchoolSettings()" />
+          </div>
+          <div class="full-span">
+            <label><strong>School Closing &amp; Reopening Notice:</strong></label>
+            <input id="cfgClosingNotice" type="text" placeholder="e.g. School closed on 13/11/2026 and reopens on 10/01/2027" onchange="saveSchoolSettings()" />
+          </div>
+        </div>
+        <hr style="margin: 18px 0; border: none; border-top: 1px solid #cbd5e1;" />
+        <h3 style="margin: 0 0 10px; color: #064e3b; font-size: 15px;">Head of School — Name &amp; Signature</h3>
+        <div class="settings-grid">
+          <div>
+            <label><strong>Head of School Name:</strong></label>
+            <input id="cfgHeadName" type="text" placeholder="e.g. ROGATH MODEST SWAY" onchange="saveSchoolSettings()" />
+          </div>
+          <div>
+            <label><strong>Upload Head of School Signature Image:</strong></label>
+            <input type="file" accept="image/*" onchange="handleSigUpload(event, 'headSig')" />
+          </div>
+          <div class="full-span">
+            <label><strong>Or Draw Head of School Signature Below:</strong></label>
+            <div class="sig-pad-wrap">
+              <canvas id="headSigCanvas" width="260" height="75" class="sig-canvas"></canvas>
+              <div class="sig-pad-btns">
+                <button type="button" class="btn-sm btn-sms" onclick="saveCanvasSig('headSigCanvas', 'headSig')">Save Signature</button>
+                <button type="button" class="btn-sm btn-copy" onclick="clearCanvasSig('headSigCanvas', 'headSig')">Clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr style="margin: 18px 0; border: none; border-top: 1px solid #cbd5e1;" />
+        <h3 style="margin: 0 0 10px; color: #064e3b; font-size: 15px;">Class Teachers (Form I – IV) — Names &amp; Signatures</h3>
+        <div class="settings-grid">
+          <div>
+            <label><strong>Class Teacher — Form I:</strong></label>
+            <input id="cfgClassTeacherI" type="text" placeholder="Form I Class Teacher Name" onchange="saveSchoolSettings()" />
+          </div>
+          <div>
+            <label><strong>Class Teacher — Form II:</strong></label>
+            <input id="cfgClassTeacherII" type="text" placeholder="Form II Class Teacher Name" onchange="saveSchoolSettings()" />
+          </div>
+          <div>
+            <label><strong>Class Teacher — Form III:</strong></label>
+            <input id="cfgClassTeacherIII" type="text" placeholder="Form III Class Teacher Name" onchange="saveSchoolSettings()" />
+          </div>
+          <div>
+            <label><strong>Class Teacher — Form IV:</strong></label>
+            <input id="cfgClassTeacherIV" type="text" placeholder="Form IV Class Teacher Name" onchange="saveSchoolSettings()" />
+          </div>
+        </div>
+        <div class="settings-grid" style="margin-top: 12px;">
+          <div>
+            <label><strong>Select Form for Class Teacher Signature:</strong></label>
+            <select id="cfgSigClassSelect" onchange="previewClassSigStatus()" style="padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; width: 100%;">
+              <option value="I" selected>Form I</option>
+              <option value="II">Form II</option>
+              <option value="III">Form III</option>
+              <option value="IV">Form IV</option>
+            </select>
+          </div>
+          <div>
+            <label><strong>Or Upload Class Teacher Signature Image:</strong></label>
+            <input type="file" accept="image/*" onchange="handleClassSigUpload(event)" />
+          </div>
+          <div class="full-span">
+            <label><strong>Draw Class Teacher Signature Below:</strong></label>
+            <div class="sig-pad-wrap">
+              <canvas id="classSigCanvas" width="260" height="75" class="sig-canvas"></canvas>
+              <div class="sig-pad-btns">
+                <button type="button" class="btn-sm btn-sms" onclick="saveClassCanvasSig()">Save Class Signature</button>
+                <button type="button" class="btn-sm btn-copy" onclick="clearClassCanvasSig()">Clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- CUSTOM BACKUP & DUPLICATE CONFIRMATION MODAL -->
+  <div id="backupRestoreModal" class="backup-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <div class="backup-modal-card">
+      <div class="backup-modal-header">
+        <h3 id="backupModalTitle">System Notification</h3>
+        <button type="button" class="backup-modal-close" onclick="closeBackupRestoreModal()" aria-label="Close">&times;</button>
+      </div>
+      <div id="backupModalBody" class="backup-modal-body"></div>
+      <div id="backupModalActions" class="backup-modal-actions"></div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
