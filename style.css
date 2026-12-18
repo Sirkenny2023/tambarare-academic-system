@@ -310,6 +310,31 @@ body {
   border: 1.5px solid #fca5a5;
   border-radius: 8px;
 }
+.hos-register-box {
+  margin-bottom: 16px;
+  padding: 12px;
+  background-color: #ffffff;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
+.tas-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+.tas-check-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: bold;
+  cursor: pointer;
+}
 /* TOPBAR NA TABS */
 .topbar {
   background-color: #064e3b;
@@ -518,6 +543,23 @@ body {
   margin-top: 4px;
   color: #0f172a;
 }
+.sub-analysis-box {
+  margin-top: 14px;
+  padding: 14px;
+  background-color: #f8fafc;
+  border: 1.5px solid #047857;
+  border-radius: 8px;
+}
+.sub-watchlist-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-left: 4px solid #dc2626;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: #7f1d1d;
+}
 .card {
   background-color: #ffffff;
   padding: 20px;
@@ -562,6 +604,26 @@ body {
   border-radius: 6px;
   font-size: 13px;
   background-color: #ffffff;
+}
+.master-open-bar {
+  margin: 12px 0;
+  padding: 12px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+.master-open-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.master-sub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0 14px;
 }
 .add-student-bar {
   display: flex;
@@ -1582,4 +1644,5 @@ body {
     font-weight: bold;
   }
 }
-```[cite: 20]
+```[cite: 11]
+

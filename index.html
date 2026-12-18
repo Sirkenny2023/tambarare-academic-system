@@ -9,6 +9,55 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#1e3a8a" />
   <link rel="apple-touch-icon" href="logo.png" />
+  <style>
+    .tas-marquee-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      width: 100%;
+      margin-top: 4px;
+    }
+    .tas-marquee-text {
+      display: inline-block;
+      padding-left: 100%;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e3a8a;
+      animation: tasMarqueeScroll 18s linear infinite;
+    }
+    @keyframes tasMarqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-200%); }
+    }
+    .tas-master-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 14px;
+    }
+    .tas-check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .tas-check-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 8px;
+    }
+    .tas-inline-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+  </style>
 </head>
 <body>
   <!-- LOGIN / REGISTER / FORGOT PASSWORD OVERLAY -->
@@ -16,9 +65,11 @@
     <div class="auth-card">
       <div class="auth-header">
         <img id="authLogo" src="logo.png" alt="School Logo" class="auth-logo" />
-        <div>
+        <div style="min-width: 0; flex: 1;">
           <h2>TAMBARARE SECONDARY SCHOOL</h2>
-          <p>Staff &amp; Administration Portal — Login / Register</p>
+          <div class="tas-marquee-wrap" aria-label="Welcome Banner">
+            <span class="tas-marquee-text">Welcome To Tambarare Academic Systerm(TAS), With Effort It Can Be Done</span>
+          </div>
         </div>
       </div>
       <div id="authModeTabs" class="auth-tabs">
@@ -40,7 +91,7 @@
         </div>
         <div class="auth-actions-row">
           <button type="submit" class="btn-primary auth-submit">Login</button>
-          <button type="button" id="btnForgotPassword" class="auth-link-btn">Forgot Password?</button>
+          <button type="button" id="btnForgotPassword" class="auth-link-btn">Forget Password? Click here</button>
         </div>
         <!-- PWA INSTALL BUTTON & iOS HINT -->
         <div id="pwaInstallBox" style="margin-top: 12px; text-align: center;">
@@ -61,7 +112,7 @@
           </div>
           <div class="auth-field">
             <label for="regMiddleName">Middle Name</label>
-            <input id="regMiddleName" type="text" autocomplete="off" placeholder="Middle Name" />
+            <input id="regMiddleName" type="text" autocomplete="off" placeholder="Middle Name" required />
           </div>
           <div class="auth-field">
             <label for="regSurName">Surname</label>
@@ -95,6 +146,10 @@
             <button type="button" class="btn-eye" data-target="regPassword" onclick="togglePasswordVisibility('regPassword', this)">Show</button>
           </div>
         </div>
+        <div class="auth-field">
+          <label for="regPasswordHint">Password Hint (Required)</label>
+          <input id="regPasswordHint" type="text" autocomplete="off" placeholder="Enter your password hint..." required />
+        </div>
         <div class="auth-actions-row">
           <button type="submit" class="btn-primary auth-submit">Save</button>
         </div>
@@ -116,6 +171,10 @@
           </select>
         </div>
         <div class="auth-field">
+          <label for="forgotPasswordHint">Password Hint (Required)</label>
+          <input id="forgotPasswordHint" type="text" autocomplete="off" placeholder="Enter your registered password hint..." required />
+        </div>
+        <div class="auth-field">
           <label for="newResetPassword">New Password</label>
           <div class="password-wrap">
             <input id="newResetPassword" type="password" autocomplete="new-password" placeholder="Enter new password..." required />
@@ -130,6 +189,7 @@
       <div id="authMessage" class="auth-msg hidden"></div>
     </div>
   </div>
+
   <!-- MAIN APPLICATION SHELL -->
   <div id="appShell" class="hidden">
     <header class="topbar no-print">
@@ -181,6 +241,7 @@
         <button type="button" class="btn-sm btn-logout" onclick="logoutUser()">Logout</button>
       </div>
     </header>
+
     <nav class="tabs-bar no-print">
       <div class="tabs-inner">
         <button type="button" id="tabNews" class="tab-btn" data-tab="newsSection" onclick="switchTab('newsSection')">
@@ -197,10 +258,12 @@
         <button type="button" id="tabSettings" class="tab-btn" data-tab="settingsSection" onclick="switchTab('settingsSection')">Additional Information</button>
       </div>
     </nav>
+
     <main class="container">
       <div id="contextBanner" class="banner no-print"></div>
       <div id="hosApprovalBanner" class="hos-box no-print hidden"></div>
       <div id="academicPendingMarksAlert" class="review-box no-print hidden"></div>
+
       <!-- TAB 0: NEWS & ANNOUNCEMENTS -->
       <section id="newsSection" class="tab-panel card hidden">
         <div class="section-header no-print">
@@ -267,13 +330,49 @@
           <div id="newsPdfDocumentBody" class="news-pdf-doc-body"></div>
         </div>
         <div id="hosUserManagementBox" class="hos-user-mgmt-box no-print hidden">
-          <div class="register-title">Head of School: Staff Account Access Control (Revoke Transferred Staff Accounts)</div>
+          <div class="register-title">Head of School: Register Teacher &amp; Staff Account Access Control</div>
+          <div class="tas-inline-panel" style="margin-bottom: 14px;">
+            <div class="register-title" style="margin-bottom: 8px;">Register Teacher</div>
+            <div class="auth-row-3">
+              <div class="auth-field">
+                <label for="hosTeacherFirstName">First Name</label>
+                <input id="hosTeacherFirstName" type="text" placeholder="First Name" />
+              </div>
+              <div class="auth-field">
+                <label for="hosTeacherMiddleName">Middle Name</label>
+                <input id="hosTeacherMiddleName" type="text" placeholder="Middle Name" />
+              </div>
+              <div class="auth-field">
+                <label for="hosTeacherSurName">Surname</label>
+                <input id="hosTeacherSurName" type="text" placeholder="Surname" />
+              </div>
+            </div>
+            <div class="auth-field" style="margin-top: 10px;">
+              <label><strong>Teaching Subject</strong> (Employed to teach — tick checkboxes)</label>
+              <div id="hosTeachingSubjectsChecklist" class="tas-check-grid"></div>
+            </div>
+            <div class="auth-field" style="margin-top: 10px;">
+              <label><strong>Current Teaching Subject</strong> (Currently teaching — tick checkboxes)</label>
+              <div id="hosCurrentSubjectsChecklist" class="tas-check-grid"></div>
+            </div>
+            <div class="auth-field" style="margin-top: 10px;">
+              <label><strong>Class</strong> (Form I – IV — tick checkboxes)</label>
+              <div id="hosClassesChecklist" class="tas-check-grid"></div>
+            </div>
+            <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-primary" onclick="saveHosRegisteredTeacher()">Save</button>
+            </div>
+            <div class="table-wrap" style="margin-top: 12px;">
+              <table id="hosRegisteredTeachersTable" class="data-table"></table>
+            </div>
+          </div>
           <p class="muted" style="margin-bottom: 10px;">Delete user accounts of staff who have transferred to another station so they can no longer access this system.</p>
           <div class="table-wrap">
             <table id="hosStaffAccountsTable" class="data-table"></table>
           </div>
         </div>
       </section>
+
       <!-- TAB 1: STUDENT REPORT -->
       <section id="reportSection" class="tab-panel">
         <div class="card no-print" style="margin-bottom: 16px;">
@@ -484,6 +583,7 @@
         </div>
         <div id="bulkClassReportsContainer" class="hidden"></div>
       </section>
+
       <!-- TAB 2: MASTER SHEET / ENTER MARKS -->
       <section id="marksSection" class="tab-panel card hidden">
         <div class="section-header no-print">
@@ -503,15 +603,58 @@
               <label for="teacherSubjectSelect">Subject:</label>
               <select id="teacherSubjectSelect" onchange="renderMarksTable()"></select>
             </span>
+            <button type="button" id="btnSaveSubjectMarks" class="btn-sm btn-sms hidden" onclick="saveSubjectMarksDraft()">Save</button>
             <button type="button" id="btnSendSubjectToAcademic" class="btn-primary hidden" onclick="sendSubjectToAcademic()">Send to Academic Office</button>
+            <button type="button" id="btnSubjectResultAnalysis" class="btn-sm btn-copy hidden" onclick="toggleSubjectResultAnalysis()">Result analysis</button>
             <button type="button" id="btnPrintSubjectOnly" class="btn-sm btn-meeting hidden" onclick="printSubjectResultsOnly()">Print Subject Results</button>
           </div>
         </div>
+
+        <!-- ACADEMIC MASTER: MASTER SHEET 3 MAIN BUTTONS -->
+        <div id="academicMasterToolbar" class="tas-master-toolbar no-print hidden">
+          <button type="button" id="btnMasterRegisterStudents" class="btn-primary" onclick="setMasterSheetMode('register')">Register students</button>
+          <button type="button" id="btnMasterOpenSheet" class="btn-sm btn-copy" onclick="setMasterSheetMode('open')">Open mastersheet</button>
+          <button type="button" id="btnMasterDeleteReg" class="btn-sm btn-delete" onclick="setMasterSheetMode('delete_reg')">Delete registration</button>
+        </div>
+
+        <!-- OPEN MASTERSHEET FILTERS & ACTION BUTTONS -->
+        <div id="masterOpenFiltersBar" class="tas-inline-panel no-print hidden">
+          <div class="add-student-row">
+            <div>
+              <label for="masterClassSelect"><strong>Class:</strong></label>
+              <select id="masterClassSelect" onchange="onMasterFilterChange()">
+                <option value="I" selected>Form I</option>
+                <option value="II">Form II</option>
+                <option value="III">Form III</option>
+                <option value="IV">Form IV</option>
+              </select>
+            </div>
+            <div id="masterExamSubTypeWrap">
+              <label id="masterExamSubTypeLabel" for="masterExamSubTypeSelect"><strong>Exam Type:</strong></label>
+              <select id="masterExamSubTypeSelect" onchange="renderMarksTable()"></select>
+            </div>
+          </div>
+          <div class="tas-master-toolbar" style="margin-bottom: 0;">
+            <button type="button" id="btnMasterEditInfo" class="btn-sm btn-copy" onclick="setMasterOpenAction('edit_info')">Edit Information</button>
+            <button type="button" id="btnMasterDeleteSubject" class="btn-sm btn-delete" onclick="setMasterOpenAction('delete_subject')">Delete From Subject</button>
+            <button type="button" id="btnMasterDeleteClass" class="btn-sm btn-delete" onclick="setMasterOpenAction('delete_class')">Delete From class</button>
+          </div>
+        </div>
+
+        <!-- SUBJECT TEACHER RESULT ANALYSIS PANEL -->
+        <div id="subjectResultAnalysisBox" class="tas-inline-panel hidden" style="margin-bottom: 12px;">
+          <div class="register-title">Subject Result Analysis</div>
+          <div id="subjectGradeSummaryWrap" class="table-wrap" style="margin-bottom: 10px;"></div>
+          <div id="subjectWatchlistBox" class="highlight-box" style="margin-bottom: 10px;"></div>
+          <canvas id="subjectGradesChartCanvas" width="460" height="220" class="chart-canvas"></canvas>
+        </div>
+
         <div id="subjectTeacherSubmissionNotice" class="workflow-status no-print hidden"></div>
         <div id="workflowStatusBadge" class="workflow-status no-print"></div>
         <div id="academicSubjectReviewBox" class="review-box no-print hidden"></div>
+
         <div id="addStudentBar" class="register-box no-print">
-          <div class="register-title">Register Student &amp; Assign Subjects (EDK, SPORTS AND GAMES &amp; COMPUTER SCIENCE for Form I; CIVICS for Form IV)</div>
+          <div class="register-title">Register Student &amp; Assign Subjects</div>
           <div class="add-student-row">
             <input id="newStudentName" type="text" placeholder="Student full name (e.g. JOHN MUSA)" />
             <select id="newStudentGender">
@@ -526,6 +669,14 @@
             </select>
             <input id="newStudentPhone" type="text" placeholder="Enter parent phone no. (07...)" />
             <button type="button" class="btn-primary" onclick="addStudent()">Save</button>
+          </div>
+          <div class="tas-inline-panel" style="margin-top: 10px;">
+            <div class="register-title" style="margin-bottom: 6px;">Add Subject</div>
+            <div class="add-student-row">
+              <input id="newCustomSubjectName" type="text" placeholder="Name of subject (e.g. ICT)" />
+              <input id="newCustomSubjectCode" type="text" placeholder="Code of subject (e.g. 036)" />
+              <button type="button" class="btn-sm btn-sms" onclick="addCustomSubject()">Save</button>
+            </div>
           </div>
           <div class="reg-subjects-wrap">
             <div class="reg-sub-header">
@@ -546,11 +697,13 @@
             </div>
           </div>
         </div>
+
         <div id="subjectPrintHeading" class="subject-print-header hidden"></div>
         <div class="table-wrap">
           <table id="marksTable" class="data-table"></table>
         </div>
       </section>
+
       <!-- TAB 3: RESULTS ANALYSIS -->
       <section id="analysisSection" class="tab-panel card hidden">
         <div class="section-header no-print">
@@ -643,22 +796,24 @@
           </div>
         </div>
       </section>
+
       <!-- TAB 4.5: TIMETABLE & INVIGILATION (ACADEMIC MASTER ONLY) -->
       <section id="timetableSection" class="tab-panel card hidden">
         <div class="section-header no-print">
           <div>
             <h2>Examination TimeTable &amp; Invigilation Time Table</h2>
-            <p class="muted">Select a day first, choose up to 2 subjects for that day, set start/end times (AM = Morning Session, PM = Afternoon Session), and auto-generate balanced invigilation duties.</p>
+            <p class="muted">Select examination type, classes, sessions, day, subjects, and date, then save or download PDF.</p>
           </div>
           <div class="report-controls">
             <button type="button" id="btnShowExamTimetableMode" class="btn-primary" onclick="switchTimetableMode('exam')">Examination TimeTable</button>
             <button type="button" id="btnShowInvigilationMode" class="btn-sm btn-copy" onclick="switchTimetableMode('invigilation')">Invigilation Time Table</button>
           </div>
         </div>
+
         <!-- EXAMINATION TIMETABLE PANEL -->
         <div id="examTimetablePanel">
           <div class="register-box no-print" style="margin-top: 14px;">
-            <div class="register-title">Create / Edit Examination TimeTable (Max 2 Subjects per Day/Session)</div>
+            <div class="register-title">Create / Edit Examination TimeTable</div>
             <div class="news-publish-grid">
               <div class="auth-field">
                 <label for="ttExamTypeSelect">Examination Type</label>
@@ -671,59 +826,58 @@
                 </select>
               </div>
               <div class="auth-field">
-                <label for="ttFormSelect">Form / Class</label>
-                <select id="ttFormSelect" onchange="syncExamTimetableHeader()">
-                  <option value="ALL">Whole School (Form I – IV)</option>
-                  <option value="I" selected>Form I</option>
-                  <option value="II">Form II</option>
-                  <option value="III">Form III</option>
-                  <option value="IV">Form IV</option>
-                </select>
+                <label>Class (Select Classes Vertically)</label>
+                <div style="display: flex; flex-direction: column; gap: 4px; padding: 6px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+                  <label><input type="checkbox" class="tt-class-chk" value="I" onchange="syncExamTimetableHeader()" /> FORM I</label>
+                  <label><input type="checkbox" class="tt-class-chk" value="II" onchange="syncExamTimetableHeader()" /> FORM II</label>
+                  <label><input type="checkbox" class="tt-class-chk" value="III" onchange="syncExamTimetableHeader()" /> FORM III</label>
+                  <label><input type="checkbox" class="tt-class-chk" value="IV" onchange="syncExamTimetableHeader()" /> FORM IV</label>
+                  <label><input type="checkbox" id="ttWholeSchoolChk" value="ALL" onchange="toggleWholeSchoolTimetable(this.checked)" /> WHOLE SCHOOL (I - IV)</label>
+                </div>
               </div>
               <div class="auth-field">
-                <label for="ttDaySelect">1. Select Day of Week</label>
+                <label>Session</label>
+                <div style="display: flex; flex-direction: column; gap: 6px; padding: 6px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+                  <label><input type="checkbox" id="ttMorningSessionChk" value="MORNING" checked onchange="syncExamTimetableHeader()" /> Morning Session (08:00 – 11:00 AM)</label>
+                  <label><input type="checkbox" id="ttAfternoonSessionChk" value="AFTERNOON" onchange="syncExamTimetableHeader()" /> Afternoon Session (14:00 – 17:00 PM)</label>
+                </div>
+              </div>
+              <div class="auth-field">
+                <label for="ttDaySelect">Select Day</label>
                 <select id="ttDaySelect" onchange="onTimetableDaySelected()">
                   <option value="">-- Select Day --</option>
-                  <option value="MONDAY">Monday</option>
-                  <option value="TUESDAY">Tuesday</option>
-                  <option value="WEDNESDAY">Wednesday</option>
-                  <option value="THURSDAY">Thursday</option>
-                  <option value="FRIDAY">Friday</option>
+                  <option value="MONDAY">MONDAY</option>
+                  <option value="TUESDAY">TUESDAY</option>
+                  <option value="WEDNESDAY">WEDNESDAY</option>
+                  <option value="THURSDAY">THURSDAY</option>
+                  <option value="FRIDAY">FRIDAY</option>
                 </select>
               </div>
               <div class="auth-field">
-                <label for="ttDateInput">Exam Date</label>
-                <input id="ttDateInput" type="date" />
+                <label for="ttDateInput">Examination Date</label>
+                <input id="ttDateInput" type="date" onchange="addOrUpdateExamTimetableSlot()" />
               </div>
               <div class="auth-field">
-                <label for="ttStartTimeInput">Start Time (AM / PM)</label>
-                <input id="ttStartTimeInput" type="time" onchange="syncExamTimetableHeader()" />
-              </div>
-              <div class="auth-field">
-                <label for="ttEndTimeInput">End Time (AM / PM)</label>
-                <input id="ttEndTimeInput" type="time" onchange="syncExamTimetableHeader()" />
-              </div>
-              <div class="auth-field">
-                <label for="ttVenueInput">Venue / Room</label>
+                <label for="ttVenueInput">Venue / Room (Optional)</label>
                 <input id="ttVenueInput" type="text" placeholder="e.g. Hall A / Class I" />
               </div>
             </div>
             <div id="ttDaySubjectsWrap" class="reg-subjects-wrap">
               <div class="reg-sub-header">
-                <span><strong>2. Select Subjects for Selected Day (Maximum 2 Subjects):</strong></span>
+                <span><strong>Choose Subject (1st ticked = Morning Session, 2nd ticked = Afternoon Session):</strong></span>
                 <span id="ttSelectedDayBadge" class="pending-pill">Select Day First</span>
               </div>
               <div id="ttSubjectsChecklist" class="reg-subjects-grid"></div>
-              <div style="margin-top: 8px;">
-                <input id="ttSubjectInput" type="text" placeholder="Or type/confirm up to 2 subjects (e.g. PHYSICS, KISWAHILI)" style="width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;" />
+              <div style="margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                <button type="button" class="btn-sm btn-copy" onclick="openAddExamTimetableSubject()">Add subject</button>
+                <input id="ttSubjectInput" type="text" placeholder="Or type up to 2 subjects (e.g. PHYSICS, KISWAHILI)" style="flex: 1; min-width: 240px; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;" />
               </div>
             </div>
             <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
               <button type="button" class="btn-primary" onclick="addOrUpdateExamTimetableSlot()">Add / Update Slot</button>
               <button type="button" class="btn-sm btn-copy" onclick="clearExamTimetableForm()">Clear Fields</button>
-              <button type="button" class="btn-sm btn-sms" onclick="saveExamTimetable()">Save TimeTable</button>
-              <button type="button" class="btn-sm btn-meeting" onclick="downloadExamTimetable()">Download TimeTable</button>
-              <button type="button" class="btn-sm btn-copy" onclick="enableEditExamTimetable()">Edit TimeTable</button>
+              <button type="button" class="btn-sm btn-sms" onclick="saveExamTimetable()">Save</button>
+              <button type="button" class="btn-sm btn-meeting" onclick="downloadExamTimetable()">Download Timetable</button>
             </div>
           </div>
           <div id="examTimetableSheet" class="noticeboard-sheet" style="margin-top: 16px;">
@@ -733,8 +887,8 @@
                 <div class="nb-top-line">PRIME MINISTER OFFICE TAMISEMI</div>
                 <div class="nb-sub-line">KILIMANJARO REGION, HAI DISTRICT COUNCIL</div>
                 <div class="nb-school-line">TAMBARARE SECONDARY SCHOOL</div>
-                <div id="ttFormHeading" class="nb-form-line">FORM I</div>
                 <div id="ttExamHeading" class="nb-exam-line">TERMINAL EXAM TIME TABLE</div>
+                <div id="ttFormHeading" class="nb-form-line">FORM I</div>
               </div>
               <div class="nb-logo-spacer"></div>
             </div>
@@ -743,6 +897,7 @@
             </div>
           </div>
         </div>
+
         <!-- INVIGILATION TIME TABLE PANEL -->
         <div id="invigilationTimetablePanel" class="hidden" style="margin-top: 14px;">
           <div class="register-box no-print">
@@ -750,6 +905,7 @@
             <div class="add-student-row">
               <input id="invigilatorNameInput" type="text" placeholder="Enter teacher / invigilator full name..." />
               <button type="button" class="btn-primary" onclick="registerInvigilator()">Register Teacher</button>
+              <button type="button" class="btn-sm btn-delete" onclick="deleteSelectedInvigilator()">Delete teacher</button>
             </div>
             <div id="registeredInvigilatorsList" style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;"></div>
             <hr style="margin: 14px 0; border: none; border-top: 1px solid #cbd5e1;" />
@@ -766,7 +922,7 @@
             <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
               <button type="button" class="btn-primary" onclick="generateInvigilationTimeTable()">Auto-Generate Invigilation Time Table</button>
               <button type="button" class="btn-sm btn-sms" onclick="saveInvigilationTimeTable()">Save TimeTable</button>
-              <button type="button" class="btn-sm btn-meeting" onclick="downloadInvigilationTimeTable()">Download TimeTable</button>
+              <button type="button" class="btn-sm btn-meeting" onclick="downloadInvigilationTimeTable()">Download PDF</button>
               <button type="button" class="btn-sm btn-copy" onclick="toggleEditInvigilationTimeTable()">Edit TimeTable</button>
             </div>
           </div>
@@ -791,6 +947,7 @@
           </div>
         </div>
       </section>
+
       <!-- TAB 4: SEND RESULTS TO PARENT -->
       <section id="smsSection" class="tab-panel card hidden">
         <div class="section-header">
@@ -848,6 +1005,7 @@
           </div>
         </div>
       </section>
+
       <!-- TAB 5: ADDITIONAL INFORMATION -->
       <section id="settingsSection" class="tab-panel card hidden">
         <h2>5. Additional Information — School Logo, Staff Names &amp; Signatures</h2>
@@ -940,6 +1098,7 @@
       </section>
     </main>
   </div>
+
   <!-- CUSTOM BACKUP & DUPLICATE CONFIRMATION MODAL -->
   <div id="backupRestoreModal" class="backup-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
     <div class="backup-modal-card">
@@ -951,7 +1110,9 @@
       <div id="backupModalActions" class="backup-modal-actions"></div>
     </div>
   </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
